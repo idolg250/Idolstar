@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freen WW Domination PRO</title>
+
+<style>
+body{
+  margin:0;min-height:100vh;
+  font-family:'Poppins',Arial,sans-serif;
+  background:linear-gradient(135deg,#ff3f9a,#ff7fc1,#ffc3a0);
+  display:flex;justify-content:center;align-items:center;
+}
+.container{
+  width:95%;max-width:720px;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(16px);
+  border-radius:30px;padding:22px;
+  text-align:center;color:white;
+  box-shadow:0 0 45px rgba(255,105,180,.85);
+}
+h1{margin:4px 0;font-size:30px;text-shadow:0 0 14px #ffb3d9}
+.subtitle{font-size:13px;opacity:.95;margin-bottom:6px}
+.hash{
+  font-size:20px;font-weight:700;
+  text-shadow:0 0 12px #ff9bd5;margin-bottom:12px
+}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.tab{
+  flex:1;padding:10px;border-radius:20px;
+  background:rgba(255,255,255,.25);
+  cursor:pointer;font-size:13px
+}
+.tab.active{background:#000}
+.box{display:none}
+.box.active{display:block}
+
+textarea{
+  width:95%;border:none;border-radius:15px;
+  padding:12px;margin:8px 0;font-size:14px
+}
+
+button{
+  padding:10px 28px;border:none;border-radius:25px;
+  background:linear-gradient(135deg,#ff2f8f,#ff78aa);
+  color:white;font-size:14px;cursor:pointer;
+  margin:6px;box-shadow:0 0 15px rgba(255,105,180,.7)
+}
+
+.black{background:#000}
+footer{font-size:11px;opacity:.85;margin-top:8px}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💖 Freen Sarocha 💖</h1>
+  <div class="subtitle">WW Domination PRO • Viral Campaign System</div>
+  <div class="hash">#srchafreen</div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab(0)">📸 Instagram Boost</div>
+    <div class="tab" onclick="showTab(1)">🐦 X Trending WW</div>
+  </div>
+
+  <div class="box active">
+    <h3>Instagram Comment Generator</h3>
+    <button onclick="genIG()">Generate Comment 🔥</button>
+    <textarea id="ig" rows="4"></textarea>
+    <button class="black" onclick="copy('ig')">Copy</button>
+  </div>
+
+  <div class="box">
+    <h3>X Caption Generator (WW)</h3>
+    <button onclick="genX()">Generate Caption 🚀</button>
+    <textarea id="x" rows="5"></textarea>
+    <button class="black" onclick="copy('x')">Copy</button>
+    <button onclick="tweet()">Tweet Now 🚀</button>
+  </div>
+
+  <footer>One Hashtag • One Goal • Worldwide Trending 🌍</footer>
+</div>
+
+<script>
+function showTab(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.box').forEach((b,i)=>b.classList.toggle('active',i===n));
+}
+
+const igComments=[
+"She is unreal 😭✨ #srchafreen",
+"Queen aura only 👑🔥 #srchafreen",
+"Every post = heart attack 💖😭 #srchafreen",
+"Freen is glowing different ✨🌍 #srchafreen",
+"This beauty deserves global spotlight 🌍💗 #srchafreen",
+"So proud to support her 💖✨ #srchafreen"
+];
+
+const xCaptions=[
+"Let’s push #srchafreen to WORLDWIDE TRENDING 🚀🌍\nJoin the movement 👇\n{link}\n\n#srchafreen",
+"Global fans, it’s our time 💖🔥\nLet’s dominate WW trending with #srchafreen 🌍🚀\n\nJoin 👇\n{link}\n\n#srchafreen",
+"ONE goal • ONE hashtag • WW domination 🚀🌍\n\nSupport & tweet here 👇\n{link}\n\n#srchafreen"
+];
+
+function genIG(){
+  ig.value = igComments[Math.floor(Math.random()*igComments.length)];
+}
+
+function genX(){
+  let t = xCaptions[Math.floor(Math.random()*xCaptions.length)];
+  x.value = t.replace("{link}", window.location.href);
+}
+
+function copy(id){
+  let el = document.getElementById(id);
+  el.select(); document.execCommand("copy");
+  alert("Copied 🚀");
+}
+
+function tweet(){
+  let text = encodeURIComponent(x.value);
+  window.open("https://twitter.com/intent/tweet?text="+text,"_blank");
+}
+</script>
+
+</body>
+</html>
